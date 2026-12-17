@@ -1,0 +1,39 @@
+{
+  "name": "qa-learning-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript automation tests for the hoctest WooCommerce e-commerce site",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:dev": "cross-env TEST_ENV=dev playwright test",
+    "test:prod": "cross-env TEST_ENV=prod playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "auth": "playwright test --project=setup",
+    "report": "playwright show-report",
+    "snapshot": "tsx scripts/snapshot.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check:docs": "node scripts/check-doc-length.mjs",
+    "tc:setup": "node scripts/py.mjs --setup",
+    "tc:build": "node scripts/py.mjs scripts/build_testcase.py build",
+    "tc:coverage": "node scripts/py.mjs scripts/build_testcase.py coverage",
+    "check": "npm run lint && npm run typecheck && npm run check:docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-plugin-playwright": "^2.12.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Secrets — chỉ commit .env.example
+.env
+.env.*
+!.env.example
+
+# Playwright
+.auth/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# File sinh tự động / tạm (explore snapshot, nháp test case, Excel, báo cáo độ phủ)
+qa/explore/snapshots/
+qa/build/
+__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db

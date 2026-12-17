@@ -1,0 +1,3 @@
+# Python packages cho scripts/build_testcase.py — cài bằng: npm run tc:setup
+openpyxl>=3.1
+PyYAML>=6.0
