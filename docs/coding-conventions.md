@@ -20,6 +20,7 @@
 - Arrange – Act – Assert; mỗi test kiểm một mục tiêu, độc lập với test khác.
 - Tag: `@smoke` = luồng chính, read-only, chạy được trên Prod · `@regression` = còn lại.
 - Spec **bắt buộc** có dòng nguồn `// Test case: TC_<feature> (Google Sheets, Drive test-manual)` — `npm run tc:coverage` dựa vào dòng này.
+- Test đăng nhập thật cùng một tài khoản: đặt trong `login.spec.ts` (`mode: 'default'`, chạy tuần tự) — đăng nhập đồng thời làm mất phiên.
 
 ## Test data
 - Secret lấy từ `env` (`src/utils/env.ts`); dữ liệu sinh đặt trong `src/data/`.
