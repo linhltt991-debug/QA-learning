@@ -3,7 +3,7 @@
 | Env | URL | `TEST_ENV` | Được phép |
 |-----|-----|------------|-----------|
 | Dev | https://e-commerce-dev.hoctest.com/ | `dev` (mặc định) | Mọi test, kể cả tạo/sửa/xóa dữ liệu test |
-| Pro | https://e-commerce.hoctest.com/ | `prod` | Chỉ test `@smoke` read-only (config tự lọc) |
+| Prod | https://e-commerce.hoctest.com/ | `prod` | Chỉ test `@smoke` read-only (config tự lọc) |
 
 ## Nền tảng
 - WordPress + WooCommerce. Storefront: `/`, `/shop/`, `/product/<slug>/`, `/cart/`, `/checkout/`, `/my-account/`.
@@ -31,4 +31,4 @@ Code chỉ đọc biến qua `env` trong `src/utils/env.ts`, không gọi `proce
 
 ## Lưu ý an toàn
 - Test đăng nhập sai: dùng username không tồn tại (`unregisteredUsername()`), tránh khóa tài khoản thật.
-- Trên Pro: không đặt hàng, không đổi cài đặt cửa hàng, không sửa sản phẩm/đơn hàng.
+- Trên Prod: không đặt hàng, không đổi cài đặt cửa hàng, không sửa sản phẩm/đơn hàng.
