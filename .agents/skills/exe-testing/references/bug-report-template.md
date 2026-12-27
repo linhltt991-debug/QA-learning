@@ -5,7 +5,7 @@
 
 | Trường | Giá trị |
 |--------|---------|
-| Môi trường | Dev / Pro — <URL trang lỗi> |
+| Môi trường | Dev / Prod — <URL trang lỗi> |
 | Trình duyệt | Chromium (Playwright <version>) |
 | Vai trò | Khách / Shop Manager (`linhltt991`) |
 | Severity | Critical / Major / Minor / Trivial |

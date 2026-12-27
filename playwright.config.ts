@@ -27,7 +27,7 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: env.authFile },
       dependencies: ['setup'],
-      // Pro chỉ chạy test @smoke (read-only), không bao giờ thay đổi dữ liệu.
+      // Prod chỉ chạy test @smoke (read-only), không bao giờ thay đổi dữ liệu.
       grep: env.isProd ? /@smoke/ : undefined,
     },
   ],

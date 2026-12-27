@@ -3,7 +3,7 @@
 Chạy nhiều lần trong ngày → thêm hậu tố `-2`, `-3`.
 
 ````markdown
-# Test run <YYYY-MM-DD> — <Dev / Pro>
+# Test run <YYYY-MM-DD> — <Dev / Prod>
 
 - Lệnh: `<lệnh đã chạy>` · Branch / commit: <...> · Người chạy: <agent / QA>
 - Bắt đầu: <hh:mm> · Thời lượng: <x>s · Playwright <version>

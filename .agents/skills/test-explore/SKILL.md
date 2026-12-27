@@ -13,7 +13,7 @@ Hiểu một feature đủ sâu để viết test case và automation: chức n�
 - Môi trường: luôn khám phá trên **Dev**, trừ khi được yêu cầu khác.
 
 ## Các bước
-1. Đọc [AGENTS.md](../../../AGENTS.md) và [docs/environments.md](../../../docs/environments.md).
+1. Đọc [docs/environments.md](../../../docs/environments.md).
 2. Có phiên đăng nhập chưa? Nếu chưa có `.auth/shop-manager-dev.json` → `npm run auth`.
 3. Chụp từng màn hình: `npm run snapshot -- <path>` (thêm `--guest` cho trạng thái khách).
    Đọc file `.aria.yml` để lấy role/name; xem file `.png` để hiểu bố cục.
@@ -26,7 +26,7 @@ Hiểu một feature đủ sâu để viết test case và automation: chức n�
 
 ## Quy tắc
 - Chỉ ghi điều **quan sát được**; suy đoán phải ghi rõ ở mục "Giả định / Câu hỏi mở".
-- Không thao tác thay đổi dữ liệu trên Pro; trên Dev, dữ liệu tạo ra có tiền tố `qa_`.
+- Không thao tác thay đổi dữ liệu trên Prod; trên Dev, dữ liệu tạo ra có tiền tố `qa_`.
 - Locator đề xuất theo [locator-strategy](../test-automation/references/locator-strategy.md).
 - Không lưu mật khẩu, token, cookie vào file explore.
 - `qa/explore/snapshots/` là file tạm (gitignore); thông tin cần giữ phải chép vào feature map.

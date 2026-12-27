@@ -12,8 +12,8 @@ cp .env.example .env        # rồi điền SHOP_MANAGER_PASSWORD
 | Lệnh | Mô tả |
 |------|-------|
 | `npm test` | Toàn bộ test trên env trong `.env` (mặc định Dev) |
-| `npm run test:dev` / `npm run test:prod` | Ép chạy trên Dev / Pro (Pro chỉ chạy `@smoke`) |
-| `npm run test:smoke` | Chỉ test `@smoke` |
+| `npm run test:dev` / `npm run test:prod` | Ép chạy trên Dev / Prod (Prod chỉ chạy `@smoke`) |
+| `npm run test:smoke` / `npx playwright test --grep @regression` | Chỉ test `@smoke` / `@regression` |
 | `npx playwright test tests/e2e/auth` | Chạy một folder hoặc một file |
 | `npx playwright test tests/e2e/auth/login.spec.ts -g "TC_001"` | Chạy 1 test case (mã lặp giữa các feature → kèm file spec) |
 | `npx playwright test --last-failed` | Chạy lại các test lỗi ở lần trước |

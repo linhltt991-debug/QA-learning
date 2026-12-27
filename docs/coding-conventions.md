@@ -18,7 +18,7 @@
 ## Spec
 - Import `test`, `expect`, `guestState` từ `src/fixtures`, không import trực tiếp `@playwright/test`.
 - Arrange – Act – Assert; mỗi test kiểm một mục tiêu, độc lập với test khác.
-- Tag: `@smoke` = luồng chính, read-only, chạy được trên Pro · `@regression` = còn lại.
+- Tag: `@smoke` = luồng chính, read-only, chạy được trên Prod · `@regression` = còn lại.
 - Spec **bắt buộc** có dòng nguồn `// Test case: TC_<feature> (Google Sheets, Drive test-manual)` — `npm run tc:coverage` dựa vào dòng này.
 
 ## Test data
