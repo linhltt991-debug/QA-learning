@@ -1,11 +1,11 @@
 // Kiểm tra tài liệu dành cho agent không vượt quá 40 dòng (quy tắc trong AGENTS.md).
-// Phạm vi: AGENTS.md, CLAUDE.md, docs/**/*.md, .agents/**/*.md
+// Phạm vi: AGENTS.md, CLAUDE.md, docs/**/*.md, .claude/skills/**/*.md
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const MAX_LINES = 40;
 const ROOT_FILES = ['AGENTS.md', 'CLAUDE.md'];
-const DIRS = ['docs', '.agents'];
+const DIRS = ['docs', '.claude/skills'];
 
 function collectMarkdown(dir) {
   if (!existsSync(dir)) return [];

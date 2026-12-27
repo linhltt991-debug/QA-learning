@@ -20,6 +20,7 @@
 - Arrange – Act – Assert; mỗi test kiểm một mục tiêu, độc lập với test khác.
 - Tag: `@smoke` = luồng chính, read-only, chạy được trên Prod · `@regression` = còn lại.
 - Spec **bắt buộc** có dòng nguồn `// Test case: TC_<feature> (Google Sheets, Drive test-manual)` — `npm run tc:coverage` dựa vào dòng này.
+- Test đăng nhập thật cùng một tài khoản: đặt trong `login.spec.ts` (`mode: 'default'`, chạy tuần tự) — đăng nhập đồng thời làm mất phiên.
 
 ## Test data
 - Secret lấy từ `env` (`src/utils/env.ts`); dữ liệu sinh đặt trong `src/data/`.
@@ -28,7 +29,7 @@
 ## Locator & assertion
 - Ưu tiên `getByRole` → `getByLabel` → `getByPlaceholder`/`getByText` → `getByTestId` → CSS ngắn để khoanh vùng.
 - Không XPath tuyệt đối, hạn chế `nth()`/`first()`. Chi tiết và đặc thù site:
-  [locator-strategy.md](../.agents/skills/test-automation/references/locator-strategy.md)
+  [locator-strategy.md](../.claude/skills/test-automation/references/locator-strategy.md)
 - Chỉ dùng web-first assertion: `await expect(locator).toBeVisible()`, không `expect(await ...)`.
 
 ## Kiểm tra chất lượng

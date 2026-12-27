@@ -11,7 +11,7 @@ Repo kiểm thử site WooCommerce bằng **Playwright + TypeScript** theo mô h
 - [docs/google-drive.md](docs/google-drive.md) — nơi phát hành output của skill
 
 ## Luồng chuẩn
-[test-explore](.agents/skills/test-explore/SKILL.md) → [test-manual](.agents/skills/test-manual/SKILL.md) → [test-automation](.agents/skills/test-automation/SKILL.md) → [exe-testing](.agents/skills/exe-testing/SKILL.md)
+[test-explore](.claude/skills/test-explore/SKILL.md) → [test-manual](.claude/skills/test-manual/SKILL.md) → [test-automation](.claude/skills/test-automation/SKILL.md) → [exe-testing](.claude/skills/exe-testing/SKILL.md)
 
 ## Quy tắc bắt buộc
 
@@ -26,7 +26,7 @@ Repo kiểm thử site WooCommerce bằng **Playwright + TypeScript** theo mô h
 
 ### Ngôn ngữ & tài liệu
 - Code, tên file, biến: tiếng Anh. Tài liệu QA, tiêu đề test case: tiếng Việt.
-- File `.md` trong `AGENTS.md`, `docs/`, `.agents/` tối đa **40 dòng**; dài hơn thì tách file reference và link.
+- File `.md` trong `AGENTS.md`, `docs/`, `.claude/skills/` tối đa **40 dòng**; dài hơn thì tách file reference và link.
 
 ### Hoàn thành & báo cáo
 - Trước khi báo hoàn thành: `npm run check` pass và test liên quan pass trên Dev.

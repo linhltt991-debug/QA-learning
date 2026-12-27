@@ -24,7 +24,7 @@ from openpyxl.styles import Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE = ROOT / '.agents/skills/test-manual/assets/TEMP-ST03-03_Template_Testcase.xlsx'
+TEMPLATE = ROOT / '.claude/skills/test-manual/assets/TEMP-ST03-03_Template_Testcase.xlsx'
 BUILD_DIR = ROOT / 'qa/build'
 SPEC_DIR = ROOT / 'tests'
 

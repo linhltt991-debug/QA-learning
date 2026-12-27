@@ -12,4 +12,9 @@ export abstract class BasePage {
   async goto(): Promise<void> {
     await this.page.goto(this.path);
   }
+
+  /** Trang có bị tràn ngang so với viewport không. */
+  async hasHorizontalScroll(): Promise<boolean> {
+    return this.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  }
 }
