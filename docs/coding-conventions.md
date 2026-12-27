@@ -28,7 +28,7 @@
 ## Locator & assertion
 - Ưu tiên `getByRole` → `getByLabel` → `getByPlaceholder`/`getByText` → `getByTestId` → CSS ngắn để khoanh vùng.
 - Không XPath tuyệt đối, hạn chế `nth()`/`first()`. Chi tiết và đặc thù site:
-  [locator-strategy.md](../.agents/skills/test-automation/references/locator-strategy.md)
+  [locator-strategy.md](../.claude/skills/test-automation/references/locator-strategy.md)
 - Chỉ dùng web-first assertion: `await expect(locator).toBeVisible()`, không `expect(await ...)`.
 
 ## Kiểm tra chất lượng

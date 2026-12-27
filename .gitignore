@@ -22,3 +22,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Claude Code — cấu hình cá nhân
+.claude/settings.local.json

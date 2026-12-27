@@ -3,7 +3,7 @@
 ```text
 QA-learning/
 ├── AGENTS.md / CLAUDE.md        # Quy tắc chung (≤ 40 dòng); CLAUDE.md chỉ trỏ về AGENTS.md
-├── .agents/skills/<skill>/      # SKILL.md (≤ 40 dòng) + references/ (chi tiết) + assets/ (template)
+├── .claude/skills/<skill>/      # SKILL.md (≤ 40 dòng) + references/ (chi tiết) + assets/ (template)
 ├── docs/                        # Tài liệu tham chiếu, được link từ AGENTS.md
 ├── src/
 │   ├── pages/                   # Page Object: <name>.page.ts, kế thừa BasePage
