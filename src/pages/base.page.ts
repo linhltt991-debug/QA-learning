@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 /**
  * Lớp cha cho mọi Page Object.
@@ -16,5 +16,10 @@ export abstract class BasePage {
   /** Trang có bị tràn ngang so với viewport không. */
   async hasHorizontalScroll(): Promise<boolean> {
     return this.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  }
+
+  /** Thông báo của trình duyệt khi ô nhập không hợp lệ; chuỗi rỗng nếu hợp lệ. */
+  async getValidationMessage(input: Locator): Promise<string> {
+    return input.evaluate((element) => (element as HTMLInputElement).validationMessage);
   }
 }

@@ -21,6 +21,11 @@ export class MyAccountPage extends BasePage {
   readonly ordersHeading: Locator;
   readonly accountNavigation: Locator;
   readonly logoutLink: Locator;
+  readonly currentMenuItem: Locator;
+  readonly notFoundHeading: Locator;
+  readonly registerForm: Locator;
+  readonly registerEmailInput: Locator;
+  readonly registerButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -41,6 +46,33 @@ export class MyAccountPage extends BasePage {
     this.ordersHeading = page.getByRole('heading', { name: 'Orders', level: 1 });
     this.accountNavigation = page.getByRole('navigation', { name: 'Account pages' });
     this.logoutLink = this.accountNavigation.getByRole('link', { name: 'Log out' });
+    this.currentMenuItem = this.accountNavigation.locator('[aria-current="page"]');
+    this.notFoundHeading = page.getByRole('heading', { name: 'Oops! That page can’t be found.' });
+    this.registerForm = page.locator('form.woocommerce-form-register');
+    this.registerEmailInput = this.registerForm.getByRole('textbox', { name: 'Email address' });
+    this.registerButton = this.registerForm.getByRole('button', { name: 'Register' });
+  }
+
+  menuLink(name: string): Locator {
+    return this.accountNavigation.getByRole('link', { name, exact: true });
+  }
+
+  /** Link trong nội dung Dashboard, VD "recent orders". */
+  dashboardLink(name: string): Locator {
+    return this.page.getByRole('main').getByRole('link', { name, exact: true });
+  }
+
+  heading(name: string): Locator {
+    return this.page.getByRole('heading', { name, level: 1, exact: true });
+  }
+
+  async gotoPath(path: string): Promise<void> {
+    await this.page.goto(path);
+  }
+
+  async register(email: string): Promise<void> {
+    await this.registerEmailInput.fill(email);
+    await this.registerButton.click();
   }
 
   async gotoOrders(): Promise<void> {
