@@ -359,15 +359,16 @@ def automated_ids(feature: str) -> tuple[dict[str, str], dict[str, str]]:
     found: dict[str, str] = {}
     tags: dict[str, str] = {}
     link = re.compile(rf'//\s*Test case:\s*TC_{re.escape(feature)}(?![\w-])')
-    pattern = re.compile(r"""test\(\s*['"`](TC_\d{3})\b[^'"`]*['"`]\s*(?:,\s*\{\s*tag:\s*['"](@[\w-]+)['"])?""")
+    # Tiêu đề kết thúc ở đúng loại nháy đã mở, nên được chứa loại nháy khác (VD 'TC_008 Ảnh trong "New in store"').
+    pattern = re.compile(r"""test\(\s*(?P<q>['"`])(?P<id>TC_\d{3})\b(?:(?!(?P=q)).)*(?P=q)\s*(?:,\s*\{\s*tag:\s*['"](?P<tag>@[\w-]+)['"])?""")
     for spec in sorted(SPEC_DIR.rglob('*.spec.ts')):
         content = spec.read_text(encoding='utf-8')
         if not link.search(content):
             continue
         for match in pattern.finditer(content):
-            found.setdefault(match.group(1), spec.relative_to(ROOT).as_posix())
-            if match.group(2):
-                tags.setdefault(match.group(1), match.group(2))
+            found.setdefault(match['id'], spec.relative_to(ROOT).as_posix())
+            if match['tag']:
+                tags.setdefault(match['id'], match['tag'])
     return found, tags
 
 

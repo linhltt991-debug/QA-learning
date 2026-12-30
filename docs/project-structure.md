@@ -7,6 +7,7 @@ QA-learning/
 ├── docs/                        # Tài liệu tham chiếu, được link từ AGENTS.md
 ├── src/
 │   ├── pages/                   # Page Object: <name>.page.ts, kế thừa BasePage
+│   ├── api/                     # Gọi REST API để chuẩn bị / dọn dữ liệu: <name>.api.ts
 │   ├── fixtures/index.ts        # test/expect mở rộng, đăng ký Page Object, guestState
 │   ├── data/                    # Test data không nhạy cảm, hàm sinh dữ liệu
 │   └── utils/env.ts             # Đọc .env, chọn môi trường, đường dẫn file phiên

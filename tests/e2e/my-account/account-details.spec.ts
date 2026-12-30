@@ -5,6 +5,8 @@ import { env } from '../../../src/utils/env';
 // Chỉ dùng mật khẩu giả: không bao giờ gửi mật khẩu thật kèm mật khẩu mới hợp lệ.
 // Chạy tuần tự vì TC_028 đổi tên, các test khác kiểm tra tên không đổi.
 test.describe.configure({ mode: 'default' });
+// Giữ tài khoản dùng chung: phiên khác mở trang cùng lúc sẽ lấy mất thông báo của test này.
+test.use({ holdProfile: true });
 
 const NEW_PASSWORD = 'qa_New#12345';
 

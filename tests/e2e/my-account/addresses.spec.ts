@@ -4,6 +4,8 @@ import { US_ADDRESS, VN_ADDRESS } from '../../../src/data/my-account';
 // Test case: TC_my-account (Google Sheets, Drive test-manual)
 // Chạy tuần tự vì cùng ghi vào một hồ sơ; `editableProfile` xóa trắng địa chỉ trước test và khôi phục sau test.
 test.describe.configure({ mode: 'default' });
+// Giữ tài khoản dùng chung: phiên khác mở trang cùng lúc sẽ lấy mất thông báo của test này.
+test.use({ holdProfile: true });
 
 test.describe('My account — lưu địa chỉ', () => {
   test.beforeEach(async ({ editableProfile }) => {
