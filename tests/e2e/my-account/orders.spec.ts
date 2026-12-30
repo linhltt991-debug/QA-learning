@@ -5,6 +5,8 @@ import { NON_EXISTENT_ORDER_ID, ORDER_PRODUCT, OTHER_CUSTOMER_ORDER_ID } from '.
 // TC_015 (hủy đơn) chạy thủ công: mỗi lần hủy hệ thống gửi một email "Cancelled order".
 // Chạy tuần tự: TC_011 cần tài khoản không có đơn, các test khác tạo đơn cho cùng tài khoản.
 test.describe.configure({ mode: 'default' });
+// Giữ tài khoản dùng chung: phiên khác mở trang cùng lúc sẽ lấy mất thông báo của test này.
+test.use({ holdProfile: true });
 
 test.describe('My account — đơn hàng', () => {
   test('TC_009 Danh sách đơn hiển thị đúng thông tin đơn của tài khoản', { tag: '@regression' }, async ({ ordersPage, pendingOrder }) => {

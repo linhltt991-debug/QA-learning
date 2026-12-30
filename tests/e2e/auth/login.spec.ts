@@ -9,11 +9,10 @@ test.describe.configure({ mode: 'default' });
 test.describe('Đăng nhập và đăng xuất tại /my-account/', () => {
   // Mỗi test tự đăng nhập phiên riêng, không đăng xuất phiên dùng chung trong .auth/.
   test.use(guestState);
+  // Giữ tài khoản cho riêng từng test: test ở file khác cũng đăng nhập thật hoặc đổi Display name.
+  test.use({ holdProfile: true });
 
   test.describe('Đăng nhập hợp lệ', () => {
-    // Các test này kiểm tra "Hello <username>": không chạy khi test khác đang đổi Display name.
-    test.use({ holdProfile: true });
-
     test.beforeEach(async ({ myAccountPage }) => {
       await myAccountPage.goto();
     });

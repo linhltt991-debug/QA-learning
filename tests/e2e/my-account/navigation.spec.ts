@@ -17,6 +17,9 @@ test.describe('My account — phân quyền khách', () => {
 });
 
 test.describe('My account — điều hướng và trạng thái trống', () => {
+  // Giữ tài khoản dùng chung: mở trang lúc test khác đang lưu sẽ lấy mất thông báo của test đó.
+  test.use({ holdProfile: true });
+
   test('TC_002 Menu tài khoản mở đúng trang', { tag: '@regression' }, async ({ page, myAccountPage }) => {
     await myAccountPage.goto();
 

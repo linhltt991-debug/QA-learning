@@ -20,13 +20,13 @@
 - Arrange – Act – Assert; mỗi test kiểm một mục tiêu, độc lập với test khác.
 - Tag: `@smoke` = luồng chính, read-only, chạy được trên Prod · `@regression` = còn lại.
 - Spec **bắt buộc** có dòng nguồn `// Test case: TC_<feature> (Google Sheets, Drive test-manual)` — `npm run tc:coverage` dựa vào dòng này.
-- Test đăng nhập thật cùng một tài khoản: đặt trong `login.spec.ts` (`mode: 'default'`, chạy tuần tự) — đăng nhập đồng thời làm mất phiên.
+- Test đăng nhập thật: `mode: 'default'` + `test.use({ holdProfile: true })` để không đăng nhập đồng thời (làm mất phiên).
 
 ## Test data
 - Secret lấy từ `env` (`src/utils/env.ts`); dữ liệu sinh đặt trong `src/data/`.
 - Dữ liệu tạo mới có tiền tố `qa_` + timestamp, dọn trong `afterEach`.
 - Test sửa tên / địa chỉ tài khoản: dùng fixture `editableProfile` (khóa, sao lưu, khôi phục hồ sơ); test cần đơn hàng: `pendingOrder`.
-- Test phụ thuộc tên tài khoản khi hồ sơ có thể đang bị sửa: `test.use({ holdProfile: true })`.
+- Test mở storefront bằng tài khoản dùng chung (hồ sơ, giỏ, thông báo lưu theo tài khoản): `test.use({ holdProfile: true })`; giỏ của tài khoản: `accountCart`; coupon: `createCoupon`.
 
 ## Locator & assertion
 - Ưu tiên `getByRole` → `getByLabel` → `getByPlaceholder`/`getByText` → `getByTestId` → CSS ngắn để khoanh vùng.

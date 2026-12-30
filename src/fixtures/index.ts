@@ -1,4 +1,6 @@
 import { test as base, expect } from '@playwright/test';
+import { AccountCartApi } from '../api/account-cart.api';
+import { CouponApi, type CouponData } from '../api/coupon.api';
 import { ORDER_PRODUCT } from '../data/my-account';
 import { AccountDetailsPage } from '../pages/account-details.page';
 import { AddressFormPage } from '../pages/address-form.page';
@@ -6,6 +8,8 @@ import { AddressesPage } from '../pages/addresses.page';
 import { AdminDashboardPage } from '../pages/admin-dashboard.page';
 import { AdminOrderPage, type TestOrder } from '../pages/admin-order.page';
 import { AdminProfilePage } from '../pages/admin-profile.page';
+import { CartPage } from '../pages/cart.page';
+import { CheckoutPage } from '../pages/checkout.page';
 import { DownloadsPage } from '../pages/downloads.page';
 import { HomePage } from '../pages/home.page';
 import { LostPasswordPage } from '../pages/lost-password.page';
@@ -13,6 +17,7 @@ import { MyAccountPage } from '../pages/my-account.page';
 import { OrdersPage } from '../pages/orders.page';
 import { PayOrderPage } from '../pages/pay-order.page';
 import { PaymentMethodsPage } from '../pages/payment-methods.page';
+import { ProductPage } from '../pages/product.page';
 import { ViewOrderPage } from '../pages/view-order.page';
 import { env } from '../utils/env';
 import { withProfileLock } from '../utils/profile-lock';
@@ -32,10 +37,25 @@ type PageFixtures = {
   addressesPage: AddressesPage;
   billingFormPage: AddressFormPage;
   shippingFormPage: AddressFormPage;
+  cartPage: CartPage;
+  /** Trang giỏ hàng ở tab thứ hai của cùng phiên trình duyệt. */
+  otherTabCartPage: CartPage;
+  productPage: ProductPage;
+  checkoutPage: CheckoutPage;
+};
+
+type AccountCart = {
+  /** Giỏ hàng mở bằng phiên đăng nhập riêng, không phụ thuộc phiên của `page`. */
+  cartPage: CartPage;
+  setItems: AccountCartApi['setItems'];
 };
 
 type DataFixtures = {
-  /** `test.use({ holdProfile: true })`: test chỉ đọc nhưng cần hồ sơ tài khoản không đổi trong lúc chạy. */
+  /**
+   * `test.use({ holdProfile: true })`: giữ tài khoản dùng chung cho riêng test này.
+   * Cần cho mọi test đăng nhập thật hoặc mở trang storefront bằng tài khoản này: hồ sơ, giỏ hàng và cả
+   * thông báo ("Address changed successfully.") đều lưu theo tài khoản, phiên khác mở trang sẽ lấy mất.
+   */
   holdProfile: boolean;
   profileHold: void;
   /** Hồ sơ đã xóa trắng địa chỉ để test ghi vào; tự khôi phục giá trị gốc sau test. Chỉ chạy trên Dev. */
@@ -44,12 +64,22 @@ type DataFixtures = {
   pendingOrder: TestOrder;
   /** Email của tài khoản Shop Manager, đọc từ site để không ghi vào code. */
   shopManagerEmail: string;
+  /** Tạo coupon tạm, trả về mã; tự xóa sau test. Chỉ chạy trên Dev. */
+  createCoupon: (data: CouponData) => Promise<string>;
+  /** Giỏ của tài khoản, đã làm trống; tự trả lại như cũ sau test. Dùng cùng `holdProfile`. Chỉ chạy trên Dev. */
+  accountCart: AccountCart;
 };
 
 const LOCK_TIMEOUT = 180_000;
 
 function assertDev(fixture: string): void {
   if (env.isProd) throw new Error(`Fixture "${fixture}" changes data and must not run on Prod.`);
+}
+
+/** Khóa tài khoản dùng chung, trừ khi test đã giữ khóa qua `holdProfile`. */
+async function withAccount(alreadyHeld: boolean, action: () => Promise<void>): Promise<void> {
+  if (alreadyHeld) await action();
+  else await withProfileLock(action);
 }
 
 export const test = base.extend<PageFixtures & DataFixtures>({
@@ -92,6 +122,18 @@ export const test = base.extend<PageFixtures & DataFixtures>({
   shippingFormPage: async ({ page }, use) => {
     await use(new AddressFormPage(page, 'shipping'));
   },
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
+  otherTabCartPage: async ({ context }, use) => {
+    await use(new CartPage(await context.newPage()));
+  },
+  productPage: async ({ page }, use) => {
+    await use(new ProductPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
+  },
 
   holdProfile: [false, { option: true }],
   profileHold: [
@@ -102,9 +144,9 @@ export const test = base.extend<PageFixtures & DataFixtures>({
     { auto: true, timeout: LOCK_TIMEOUT },
   ],
   editableProfile: [
-    async ({ context }, use) => {
+    async ({ context, holdProfile }, use) => {
       assertDev('editableProfile');
-      await withProfileLock(async () => {
+      await withAccount(holdProfile, async () => {
         const page = await context.newPage();
         const profile = new AdminProfilePage(page);
         await profile.goto();
@@ -144,13 +186,44 @@ export const test = base.extend<PageFixtures & DataFixtures>({
     },
     { timeout: 90_000 },
   ],
-  shopManagerEmail: async ({ browser, baseURL }, use) => {
+  shopManagerEmail: [
+    async ({ browser, baseURL, holdProfile }, use) => {
+      let email = '';
+      await withAccount(holdProfile, async () => {
+        const context = await browser.newContext({ baseURL, storageState: env.authFile });
+        const accountDetails = new AccountDetailsPage(await context.newPage());
+        await accountDetails.goto();
+        email = await accountDetails.getEmail();
+        await context.close();
+      });
+      await use(email);
+    },
+    { timeout: LOCK_TIMEOUT },
+  ],
+  createCoupon: async ({ playwright, baseURL }, use) => {
+    assertDev('createCoupon');
+    const request = await playwright.request.newContext({ baseURL, storageState: env.authFile });
+    const coupons = new CouponApi(request);
+    try {
+      await use((data) => coupons.create(data));
+    } finally {
+      await coupons.deleteCreated();
+      await request.dispose();
+    }
+  },
+  accountCart: async ({ browser, baseURL }, use) => {
+    assertDev('accountCart');
     const context = await browser.newContext({ baseURL, storageState: env.authFile });
-    const accountDetails = new AccountDetailsPage(await context.newPage());
-    await accountDetails.goto();
-    const email = await accountDetails.getEmail();
-    await context.close();
-    await use(email);
+    const api = new AccountCartApi(context.request);
+    const original = await api.getItems();
+    try {
+      await api.setItems([]);
+      await use({ cartPage: new CartPage(await context.newPage()), setItems: (items) => api.setItems(items) });
+    } finally {
+      await api.setItems(original);
+      expect(await api.getItems(), 'Giỏ của tài khoản phải được khôi phục').toEqual(original);
+      await context.close();
+    }
   },
 });
 
