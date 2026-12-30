@@ -25,6 +25,8 @@
 ## Test data
 - Secret lấy từ `env` (`src/utils/env.ts`); dữ liệu sinh đặt trong `src/data/`.
 - Dữ liệu tạo mới có tiền tố `qa_` + timestamp, dọn trong `afterEach`.
+- Test sửa tên / địa chỉ tài khoản: dùng fixture `editableProfile` (khóa, sao lưu, khôi phục hồ sơ); test cần đơn hàng: `pendingOrder`.
+- Test phụ thuộc tên tài khoản khi hồ sơ có thể đang bị sửa: `test.use({ holdProfile: true })`.
 
 ## Locator & assertion
 - Ưu tiên `getByRole` → `getByLabel` → `getByPlaceholder`/`getByText` → `getByTestId` → CSS ngắn để khoanh vùng.

@@ -11,6 +11,9 @@ test.describe('Đăng nhập và đăng xuất tại /my-account/', () => {
   test.use(guestState);
 
   test.describe('Đăng nhập hợp lệ', () => {
+    // Các test này kiểm tra "Hello <username>": không chạy khi test khác đang đổi Display name.
+    test.use({ holdProfile: true });
+
     test.beforeEach(async ({ myAccountPage }) => {
       await myAccountPage.goto();
     });
